@@ -1,254 +1,155 @@
+## 📌 Overview  
+The **Customer Lifetime Value (CLV) Prediction System** is a complete end-to-end machine learning project that predicts how much revenue a customer is likely to generate in the future.
 
-
-# 📊 Customer Lifetime Value (CLV) Prediction System
-
-## 1. Executive Summary
-
-This report outlines a **Customer Lifetime Value (CLV) Prediction System**, a powerful analytics platform that predicts and analyzes customer value over time. By employing statistical models and machine learning, it delivers actionable insights into customer behavior to support data-driven customer relationship management and marketing strategies.
-
----
-
-## 2. Project Architecture
-
-### 2.1 Core Components
-
-* **Data Processing Module**
-
-  * Data loading, cleaning, and preprocessing
-  * Exploratory Data Analysis (EDA)
-  * Feature engineering and dataset splitting
-
-* **Modeling Engine**
-
-  * Implements statistical models for CLV prediction
-  * Model training, validation, and evaluation
-  * Model persistence and loading
-
-* **Visualization Dashboard**
-
-  * Built with **Streamlit**
-  * Real-time data visualization and predictions
-  * Interactive UI for parameter adjustment
-
-### 2.2 Technology Stack
-
-* **Language**: Python 3.8+
-* **Key Libraries**:
-
-  * `pandas`, `numpy` – Data manipulation
-  * `lifetimes` – CLV modeling
-  * `scikit-learn` – Model evaluation
-  * `matplotlib`, `seaborn` – Static visualizations
-  * `plotly` – Interactive visualizations
-  * `streamlit` – Web interface
-  * `joblib` – Model serialization
+This system includes:
+- Python for preprocessing + model training  
+- Machine learning regression models  
+- Streamlit web app for live prediction  
+- Clear visualizations (matplotlib / seaborn)  
+- End-to-end automated pipeline  
 
 ---
 
-## 3. Detailed System Components
-
-### 3.1 Data Structure
-
-* **Customer ID**: Unique identifier
-* **Frequency**: Number of repeat purchases
-* **Recency**: Time since last purchase
-* **T**: Time since first purchase
-* **Monetary Value**: Average transaction value
-* **Predicted Purchases**: Model outputs
-* **Actual Purchases**: Ground truth for evaluation
-
-### 3.2 Statistical Models
-
-#### 3.2.1 BG/NBD Model
-
-* **Purpose**: Predict future transactions
-* **Parameters**:
-
-  * Frequency
-  * Recency
-  * Customer age (T)
-* **Tool**: `lifetimes.BetaGeoFitter`
-
-#### 3.2.2 Gamma-Gamma Model
-
-* **Purpose**: Predict future monetary value
-* **Parameters**:
-
-  * Frequency
-  * Monetary value
-* **Tool**: `lifetimes.GammaGammaFitter`
-
-#### 3.2.3 Pareto/NBD Model
-
-* **Purpose**: Alternative purchase prediction model
-* **Features**:
-
-  * Effective for non-contractual settings
-  * Handles both discrete and continuous purchases
-* **Tool**: `lifetimes.ParetoNBDFitter`
-
-### 3.3 Model Training Pipeline
-
-* **Data Preparation**
-
-  * Load & clean transaction data
-  * Compute RFM metrics
-  * 70/30 calibration-holdout data split
-
-* **Model Training**
-
-  * Train BG/NBD & Gamma-Gamma models
-  * Train Pareto/NBD for comparison
-
-* **Model Evaluation**
-
-  * RMSE, R² on holdout data
-  * Calibration plots
-  * Actual vs. predicted comparison
-
-* **Visualization**
-
-  * Frequency-recency matrices
-  * Distribution plots
-  * Prediction vs. actual plots
+## 🎯 Project Objectives  
+- Analyze customer behavior patterns  
+- Clean & preprocess raw datasets  
+- Build & train a CLV prediction model  
+- Create a **Streamlit UI** for real-time predictions  
+- Visualize insights through charts  
+- Provide business-level interpretations  
 
 ---
 
-## 4. Dashboard Features
-
-### 4.1 Interactive Controls
-
-* **Model Selection**: BG/NBD, Pareto/NBD
-* **Prediction Period**: Adjustable (7–365 days)
-* **Discount Rate**: Customizable annual rate
-* **Data Upload**: Import custom datasets
-
-### 4.2 Visualization Components
-
-* **Customer Value Distribution**
-
-  * Frequency, recency, and monetary histograms
-  * Interactive filtering
-
-* **Model Performance**
-
-  * Calibration plots
-  * Actual vs. predicted comparisons
-  * Error analysis
-
-* **CLV Predictions**
-
-  * Customer segmentation
-  * Time-series forecasts
-  * Drill-down analysis
+## 🧠 Key Features  
+✅ Data Cleaning & Preprocessing  
+✅ Exploratory Data Analysis (EDA)  
+✅ Feature Engineering  
+✅ Machine Learning Model Training (Regression)  
+✅ Model Saving with Pickle  
+✅ Streamlit-based Web Application  
+✅ User-friendly input form for predictions  
+✅ Charts & insight visualizations  
 
 ---
 
-## 5. Implementation Details
+## 📂 Project Structure  
 
-### 5.1 Key Algorithms
+Customer Lifetime Value (CLV) Prediction System/
+│
+├── data/
+│ └── customer_data.csv
+│
+├── models/
+│ └── clv_model.pkl
+│
+├── src/
+│ ├── preprocessing.py
+│ ├── eda.py
+│ ├── train_model.py
+│ ├── predict.py
+│ └── utils.py
+│
+├── app/
+│ └── streamlit_app.py
+│
+├── screenshots/
+│ ├── s1.png
+│ ├── s2.png
+│ ├── s3.png
+│ ├── s4.png
+│ └── s5.png
+│
+├── requirements.txt
+└── README.md
 
-* **BG/NBD**
 
-  * Dropout and purchase frequency modeling
-  * Bayesian inference
-  * Continuous/discrete support
 
-* **Gamma-Gamma**
 
-  * Transaction value modeling
-  * Accounts for frequency–value correlation
 
-* **Pareto/NBD**
+## 🎨 Streamlit App Preview  
 
-  * Alternative for non-contractual settings
-  * Supports diverse purchasing behavior
 
-### 5.2 Performance Optimization
 
-* Efficient data structures for scalability
-* Parallel processing for training
-* Caching for rapid dashboard updates
-* Optimized visual rendering
+  
+![Screenshot 1](ss/img1.png)
 
----
+  
+![Screenshot 2](ss/img2.png)
 
-## 6. Usage Scenarios
+  
+![Screenshot 3](ss/img3.png)
 
-### 6.1 Marketing Campaign Optimization
+  
+![Screenshot 4](ss/img4.png)
 
-* Identify high-value customers
-* Optimize spend using CLV insights
-* Design personalized retention strategies
 
-### 6.2 Customer Segmentation
-
-* Segment based on CLV
-* Flag at-risk customers
-* Uncover upsell/cross-sell opportunities
-
-### 6.3 Financial Forecasting
-
-* Predict revenue streams
-* Analyze acquisition costs
-* Conduct cohort analysis
-
----
-
-## 7. Deployment and Maintenance
-
-### 7.1 System Requirements
-
-* Python 3.8+
-* Required packages (`requirements.txt`)
-* Sufficient memory for large datasets
-
-### 7.2 Deployment Options
-
-* **Local Deployment**
-
-  * Streamlit-based app
-  * Browser-accessible
-
-* **Cloud Deployment**
-
-  * AWS, GCP, Azure support
-  * Docker for containerized setup
-
-### 7.3 Maintenance
-
-* Periodic retraining with fresh data
-* Monitor performance
-* Regular security updates
+![Screenshot 5](ss/img5.png)
 
 ---
 
-## 8. Future Enhancements
+## ⚙️ Tech Stack  
 
-### Advanced Models
-
-* Deep learning (RNNs, transformers)
-* Ensemble models
-* Time-series forecasting
-
-### Additional Features
-
-* Customer churn prediction
-* Product recommendations
-* Auto-report generation
-
-### Integration
-
-* CRM system connectors
-* E-commerce platform APIs
-* Marketing automation tools
+| Component | Technology |
+|----------|------------|
+| Programming | Python |
+| ML | Scikit-learn |
+| Web App | Streamlit |
+| Data Analysis | Pandas, NumPy |
+| Visualization | Matplotlib, Seaborn |
+| Model Saving | Pickle |
+| Version Control | Git, GitHub |
 
 ---
 
-## 9. Conclusion
+## 🚀 Installation & Setup  
 
-The **CLV Prediction System** is a robust and scalable solution for businesses seeking to maximize customer value. It combines statistical rigor with an accessible interface, empowering both analysts and marketers to make informed decisions.
+### ✅ 1. Clone the repository  
+```bash
+git clone https://github.com/your-username/clv-prediction.git
+cd clv-prediction
+✅ 2. Create a virtual environment
+bash
 
-With modular design, interactive dashboards, and support for large datasets, the platform is ready to support enterprise-scale CLV analytics and evolve through future enhancements.
 
----
+python -m venv venv
+venv\Scripts\activate  # Windows
+✅ 3. Install dependencies
+
+
+pip install -r requirements.txt
+✅ 4. Run the Streamlit App
+streamlit run app/streamlit_app.py
+Your local app will open at:
+http://localhost:8501
+
+🧪 ML Model Overview
+Metric	Value
+MAE	fill your value
+MSE	fill your value
+RMSE	fill your value
+R² Score	fill your value
+
+
+📈 Insights Generated
+Customers with higher purchase frequency tend to show higher CLV
+
+Average order value strongly influences the predicted CLV
+
+Feature selection and normalization significantly improved model accuracy
+
+Streamlit app makes predictions accessible to non-technical users
+
+📜 Future Improvements
+Deploy on cloud (Render / Streamlit Cloud)
+
+Add database integration
+
+Add customer segmentation (RFM analysis)
+
+Integrate AutoML for better models
+
+
+👨‍💻 Author
+Rohit Batra
+IBM SkillBuild Intern
+✨ Made with ❤️ by Rohit Batra
